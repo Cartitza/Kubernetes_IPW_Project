@@ -1,13 +1,11 @@
 from flask import Blueprint, session, request, render_template, redirect, url_for, current_app
 import os, json
 from datetime import datetime
-from pymongo import MongoClient
+from ..database import db
 
 checkout_pages = Blueprint('checkout', __name__)
 
-client = MongoClient('mongodb://localhost:27017/')
-db = client['orders']
-collection = db['data']
+collection = db['orders']
 
 def load_products():
     root = os.path.dirname(os.path.abspath(__file__))
