@@ -5,8 +5,14 @@ from .pages.auth import auth_pages
 from .pages.cart import cart_pages
 from .pages.checkout import checkout_pages
 from .pages.product import product_pages
+from pymongo import MongoClient
+import os, json
 # Initialize the Flask application
 # Note: static folder means all files in there will be automatically offered over HTTP
+
+client = MongoClient('mongodb://localhost:27017/')
+db = client['orders']
+
 app = Flask(__name__, static_folder="../public",
             template_folder="../templates")
 app.secret_key = "gxnMaYjinQ27DeBwgKsDyuDQO"

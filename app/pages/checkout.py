@@ -1,8 +1,13 @@
 from flask import Blueprint, session, request, render_template, redirect, url_for, current_app
 import os, json
 from datetime import datetime
+from pymongo import MongoClient
 
 checkout_pages = Blueprint('checkout', __name__)
+
+client = MongoClient('mongodb://localhost:27017/')
+db = client['orders']
+collection = db['data']
 
 def load_products():
     root = os.path.dirname(os.path.abspath(__file__))
@@ -11,17 +16,7 @@ def load_products():
         return json.load(f)
 
 def save_order(order):
-    orders_path = os.path.join(current_app.root_path, '../orders.json')
-    if not os.path.exists(orders_path):
-        f = open(orders_path, 'w')
-        json.dump([], f, indent=2)
-
-    f = open(orders_path, 'r+')
-    data = json.load(f)
-    data.append(order)
-    f.seek(0)
-    json.dump(data, f, indent=2)
-    f.truncate()
+    db.orders.insert_one(order)
 
 @checkout_pages.route('/checkout', methods=['GET', 'POST'])
 def checkout():
