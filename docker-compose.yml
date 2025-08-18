@@ -24,8 +24,27 @@ services:
       - "27017:27017"
     networks:
       - db_comm
+      - mongo_comm
+    volumes:
+      - /var/db/mongodb_vol:/data/db
+
+  mongo-express:
+    image: mongo-express
+    restart: always
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: example
+      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongodb:27017/orders?authSource=admin
+      ME_CONFIG_BASICAUTH: false
+    depends_on:
+      - mongodb
+    ports:
+      - "8081:8081"
+    networks:
+      - mongo_comm
     volumes:
       - /var/db/mongodb_vol:/data/db
 
 networks:
   db_comm:
+  mongo_comm:
